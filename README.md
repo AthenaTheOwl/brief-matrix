@@ -3,8 +3,7 @@
 Two tenant rulebooks now share one scorer without sharing one another's escape
 hatches. Procurement analysis and municipal budget monitoring carry different sections
 and vocabulary, while the shared banlist remains a floor neither tenant can weaken.
-The calibration ledger still has one scored brief, so the next useful evidence is a
-municipal row rather than another configuration file.
+Week 49 adds two pending drafts. The procurement desk distinguishes NVIDIA’s late-filing notice from its quarterly report. The municipal desk separates cash on hand from a retiree-health payment already due. Both ran through their own tenant rules.
 
 ## What it does
 
@@ -29,8 +28,10 @@ coverage, and section conformance, and the result lands as an append-only row in
 ledger. Section conformance requires reader-facing content below each declared
 heading; an empty heading or an editorial comment does not complete the section.
 v0.1 ships procurement-analyst and municipal-budget-watch tenant contracts,
-plus one scored procurement row. An isolation test proves one tenant's overrides cannot
+and three scored rows across the two tenants. An isolation test proves one tenant's overrides cannot
 weaken the other's banlist. The data adapter remains a fixture fetcher.
+
+The [procurement draft](review-queue/procurement-analyst/2026-W49.md) and [municipal draft](review-queue/municipal-budget-watch/2026-W49.md) both scored 1.00 for visible citations, filled sections and voice. Each still needs an editorial decision. These checks measure structure and link presence, not whether the source supports the sentence.
 
 ## Try it
 
@@ -57,14 +58,13 @@ plus a one-line headline on the top brief:
 
 ```
 brief-matrix -- calibration rollup
-1 scored brief(s) across 1 tenant(s)
+3 scored brief(s) across 2 tenant(s)
 
  #  iso_week   tenant                   voice    cit    sec   mean
 ------------------------------------------------------------------
- 1  2026-W25   procurement-analyst       1.00   1.00   1.00   1.00
-
-headline: procurement-analyst 2026-W25 is clean on all three axes
-(voice/citation/section) -- ready to promote.
+ 1  2026-W49   procurement-analyst       1.00   1.00   1.00   1.00
+ 2  2026-W49   municipal-budget-watch    1.00   1.00   1.00   1.00
+ 3  2026-W25   procurement-analyst       1.00   1.00   1.00   1.00
 ```
 
 A brief at 1.00/1.00/1.00 is eligible for promotion; the promote command records

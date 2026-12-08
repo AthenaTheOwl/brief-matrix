@@ -52,7 +52,7 @@ def test_show_reads_committed_ledger(capsys, repo_root):
     assert "procurement-analyst" in out
     assert "headline:" in out
     # The committed row is clean on all axes.
-    assert "ready to promote" in out
+    assert "ready for editorial review" in out
 
 
 def test_show_ranks_best_first(capsys, tmp_path):

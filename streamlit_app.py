@@ -94,7 +94,7 @@ weak_axis, weak_val = min(
 if top_mean >= 0.999:
     st.info(
         f"top brief: {top['tenant_id']} {top['iso_week']} is clean on all "
-        f"three axes -- ready to promote."
+        f"three axes -- ready for editorial review."
     )
 else:
     st.info(

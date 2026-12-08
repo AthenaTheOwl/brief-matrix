@@ -253,7 +253,7 @@ def cmd_show(args: argparse.Namespace) -> int:
     if top_mean >= 0.999:
         print(
             f"headline: {top['tenant_id']} {top['iso_week']} is clean on all "
-            f"three axes (voice/citation/section) -- ready to promote."
+            f"three axes (voice/citation/section) -- ready for editorial review."
         )
     else:
         print(
