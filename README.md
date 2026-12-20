@@ -26,7 +26,8 @@ out of it.
 The three-axis scorer is the core of it: every draft gets scored on voice, citation
 coverage, and section conformance, and the result lands as an append-only row in the
 ledger. Section conformance requires reader-facing content below each declared
-heading; an empty heading or an editorial comment does not complete the section.
+heading. A Markdown reference link counts in the section where readers can click it.
+Headings and sample links inside a code block cannot fill a different section or earn citation credit.
 v0.1 ships procurement-analyst and municipal-budget-watch tenant contracts,
 and three scored rows across the two tenants. An isolation test proves one tenant's overrides cannot
 weaken the other's banlist. The data adapter remains a fixture fetcher.

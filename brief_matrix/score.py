@@ -12,6 +12,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from markdown_it import MarkdownIt
+
 from brief_matrix.loader import Tenant
 from brief_matrix import voice_gate
 
@@ -19,19 +21,7 @@ from brief_matrix import voice_gate
 FRONT_MATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 H2_RE = re.compile(r"^##\s+(.+?)\s*$", re.MULTILINE)
 INLINE_LINK_RE = re.compile(r"\[[^\]]+\]\((https?://[^)\s]+)\)")
-# A link reference definition: label, destination, optional title, nothing else.
-LINK_DEF_RE = re.compile(
-    r"^ {0,3}\[[^\]\n]+\]:[ \t]*(?:<[^>\n]*>|\S+)"
-    r"(?:[ \t]+(?:\"[^\"\n]*\"|'[^'\n]*'|\([^)\n]*\)))?[ \t]*(?:\r?\n|$)",
-    re.MULTILINE,
-)
-FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
-BLOCK_COMMENT_RE = re.compile(r"^ {0,3}<!--")
-# An inline comment stays inside its paragraph: it cannot cross a blank line
-# or a heading. A "<!--" with no "-->" in the same paragraph is literal text.
-INLINE_COMMENT_RE = re.compile(
-    r"<!--(?:(?!\n[ \t\r]*\n|\n {0,3}#).)*?-->", re.DOTALL
-)
+MARKDOWN = MarkdownIt("commonmark")
 
 
 @dataclass
@@ -59,102 +49,41 @@ def _strip_front_matter(text: str) -> tuple[str, dict[str, Any]]:
     return body, (fm if isinstance(fm, dict) else {})
 
 
+def _rendered_sections(body: str) -> tuple[set[str], set[str]]:
+    """Find completed sections and their HTTP(S) citations in rendered Markdown."""
+    filled: set[str] = set()
+    cited: set[str] = set()
+    section = None
+    heading = False
+    for token in MARKDOWN.parse(body):
+        if token.type == "heading_open" and token.tag == "h2" and token.level == 0:
+            heading = True
+            continue
+        if heading:
+            if token.type == "inline":
+                section = "".join(part.content for part in token.children or []).strip().lower()
+            elif token.type == "heading_close":
+                heading = False
+            continue
+        if section is None:
+            continue
+        if token.type in ("code_block", "fence") and token.content.strip():
+            filled.add(section)
+        elif token.type == "html_block" and not token.content.lstrip().startswith("<!--"):
+            if re.sub(r"<[^>]*>", "", token.content).strip():
+                filled.add(section)
+        elif token.type == "inline":
+            for part in token.children or []:
+                if part.type == "image" or (part.type in ("text", "code_inline") and part.content.strip()):
+                    filled.add(section)
+                if part.type == "link_open" and str(part.attrGet("href")).lower().startswith(("https://", "http://")):
+                    cited.add(section)
+    return filled, cited
+
+
 def _sections_filled(body: str, declared: list[str]) -> list[str]:
-    sections = _split_by_heading(body)
-    filled: list[str] = []
-    for name in declared:
-        content = sections.get(name.lower(), "")
-        # Link definitions alone do not render any section content.
-        content = LINK_DEF_RE.sub("", content)
-        if content.strip():
-            filled.append(name)
-    return filled
-
-
-def _strip_comments(body: str) -> str:
-    """Remove HTML comments the way a CommonMark renderer hides them.
-
-    A line opening with "<!--" (up to 3 spaces of indent) starts a comment
-    block that ends on the first line containing "-->", or runs to the end of
-    the file when unclosed. "<!-->" and "<!--->" close themselves. Elsewhere a
-    comment is inline and must close within its paragraph. Fenced code is
-    left alone, so a "<!--" shown in a code sample hides nothing.
-    """
-    out: list[str] = []
-    prose: list[str] = []
-
-    def flush() -> None:
-        out.append(INLINE_COMMENT_RE.sub("", "".join(prose)))
-        prose.clear()
-
-    fence = ""
-    in_comment = False
-    for line in body.splitlines(keepends=True):
-        if fence:
-            out.append(line)
-            stripped = line.strip()
-            if stripped.startswith(fence) and not stripped.strip(fence[0]):
-                fence = ""
-            continue
-        if in_comment:
-            end = line.find("-->")
-            if end != -1:
-                in_comment = False
-                prose.append(line[end + 3:])
-            continue
-        fence_match = FENCE_OPEN_RE.match(line)
-        if fence_match:
-            flush()
-            fence = fence_match.group(1)
-            out.append(line)
-            continue
-        block_match = BLOCK_COMMENT_RE.match(line)
-        if block_match:
-            flush()
-            # Search from the "--" of "<!--" so "<!-->" counts as closed.
-            end = line.find("-->", block_match.end() - 2)
-            if end == -1:
-                in_comment = True
-            else:
-                prose.append(line[:block_match.end() - 4] + line[end + 3:])
-            continue
-        prose.append(line)
-    flush()
-    return "".join(out)
-
-
-def _split_by_heading(body: str) -> dict[str, str]:
-    """Map lowercased H2 heading -> the text under it (until the next H2).
-
-    A heading that appears twice keeps the text under both copies.
-    """
-    # Strip before splitting: a heading inside a multiline comment is hidden too.
-    body = _strip_comments(body)
-    parts = re.split(r"^##\s+", body, flags=re.MULTILINE)
-    by_heading: dict[str, str] = {}
-    for chunk in parts[1:]:
-        head, _, rest = chunk.partition("\n")
-        key = head.strip().lower()
-        by_heading[key] = by_heading.get(key, "") + rest
-    return by_heading
-
-
-def _citations_per_section(
-    body: str, cite_required: list[str]
-) -> tuple[int, int]:
-    """Citation coverage over the sections that *require* a citation.
-
-    Returns (sections_with_at_least_one_citation, sections_that_require_one).
-    Narrative sections (intro, what-this-means) are not in ``cite_required``
-    and so do not drag the score down for carrying no link.
-    """
-    by_heading = _split_by_heading(body)
-    cited = 0
-    for name in cite_required:
-        section_body = by_heading.get(name.lower(), "")
-        if INLINE_LINK_RE.search(section_body):
-            cited += 1
-    return cited, len(cite_required)
+    filled, _ = _rendered_sections(body)
+    return [name for name in declared if name.lower() in filled]
 
 
 def score(brief_path: str | Path, tenant: Tenant) -> CalibrationResult:
@@ -165,7 +94,8 @@ def score(brief_path: str | Path, tenant: Tenant) -> CalibrationResult:
     voice_score = 1.0 if voice.passed else 0.0
 
     declared = tenant.section_names
-    filled = _sections_filled(body, declared)
+    filled_names, cited_names = _rendered_sections(body)
+    filled = [name for name in declared if name.lower() in filled_names]
     section_score = (len(filled) / len(declared)) if declared else 0.0
 
     # Only sections that the spec marks `requires_citation: true` count
@@ -176,11 +106,8 @@ def score(brief_path: str | Path, tenant: Tenant) -> CalibrationResult:
         for s in tenant.section_structure
         if s.get("requires_citation", True)
     ]
-    cited_count, required_count = _citations_per_section(body, cite_required)
-    if required_count == 0 or not INLINE_LINK_RE.search(body):
-        citation_score = 0.0
-    else:
-        citation_score = cited_count / required_count
+    cited_count = sum(name.lower() in cited_names for name in cite_required)
+    citation_score = (cited_count / len(cite_required)) if cite_required else 0.0
 
     return CalibrationResult(
         voice_score=voice_score,

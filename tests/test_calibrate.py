@@ -228,3 +228,27 @@ def test_duplicate_heading_keeps_content_from_both_copies():
     from brief_matrix.score import _sections_filled
 
     assert _sections_filled("## intro\n\nReal text.\n\n## intro\n", ["intro"]) == ["intro"]
+
+
+def test_reference_links_count_where_the_reader_sees_them(tmp_path, procurement_tenant_dir):
+    tenant = load_tenant(procurement_tenant_dir)
+    draft = tmp_path / "references.md"
+    draft.write_text(
+        "## items\n\n[Read the paper][study].\n\n## footer\n\n[Source][study].\n\n"
+        "[study]: https://arxiv.org/abs/2612.25888\n",
+        encoding="utf-8",
+    )
+    assert calibrate.score(draft, tenant).citation_score == 1
+
+
+def test_example_markup_cannot_supply_a_heading_or_citation(tmp_path, procurement_tenant_dir):
+    tenant = load_tenant(procurement_tenant_dir)
+    draft = tmp_path / "example.md"
+    draft.write_text(
+        "## items\n\nUse `[source](https://example.org/)` in a draft.\n\n"
+        "```md\n## footer\n\n[More](https://example.org/more)\n```\n",
+        encoding="utf-8",
+    )
+    scored = calibrate.score(draft, tenant)
+    assert scored.sections_filled == ["items"]
+    assert scored.citation_score == 0
