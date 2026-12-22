@@ -1,8 +1,8 @@
-# Tasks — 0002 Design
+# Tasks: 0002 Design
 
 Ordered task list for the v0.1 runtime and calibration ledger.
 
-## PR A — Package skeleton + loader
+## PR A: Package skeleton + loader
 
 - [x] `pyproject.toml` with `[dependency-groups]` and
       `[tool.uv] package = true`
@@ -13,7 +13,7 @@ Ordered task list for the v0.1 runtime and calibration ledger.
 - [x] `schemas/review-record.schema.json`
 - [x] `tests/test_loader.py`
 
-## PR B — Voice gate + calibration scorer
+## PR B: Voice gate + calibration scorer
 
 - [x] `src/brief_matrix/voice_gate.py`
 - [x] `scripts/voice_lint.py` carrying the shared banlist
@@ -23,7 +23,7 @@ Ordered task list for the v0.1 runtime and calibration ledger.
 - [x] `tests/test_voice_gate.py`
 - [x] `tests/test_calibrate.py`
 
-## PR C — CLI + fixture tenant + first ledger row
+## PR C: CLI + fixture tenant + first ledger row
 
 - [x] `src/brief_matrix/cli.py` exposing `validate`, `calibrate`,
       `ledger`
@@ -38,9 +38,9 @@ Ordered task list for the v0.1 runtime and calibration ledger.
 - [x] `decisions/DEC-BM-001-v0-persona-choice.md`
 - [x] `decisions/DEC-BM-002-three-axis-calibration.md`
 
-## PR D (next) — second tenant + semantic faithfulness
+## PR D (next): second tenant + semantic faithfulness
 
 - [ ] Add `tenants/independent-municipal-budget-watch/`
-- [ ] `scripts/citation_faithfulness.py` — fetch each cited URL
+- [ ] `scripts/citation_faithfulness.py`: fetch each cited URL
 - [ ] `ledger summary` subcommand for cross-tenant aggregation
 - [ ] Replace synthesizer stub with LLM-backed drafter

@@ -1,4 +1,4 @@
-# DEC-BM-002 — Three-axis calibration, semantic faithfulness deferred
+# DEC-BM-002: Three-axis calibration, semantic faithfulness deferred
 
 - **Status:** accepted
 - **Decided:** 2026-06-22
@@ -70,5 +70,5 @@ inline claim.
 Medium cost. The three-axis decision is baked into the schema;
 moving to a single composite would require a schema migration
 and a re-run of historic rows. The deferral of semantic
-faithfulness is fully reversible — adding a fourth axis is
+faithfulness is fully reversible, adding a fourth axis is
 strictly additive.

@@ -1,9 +1,9 @@
-# Tasks — 0001 Foundation
+# Tasks: 0001 Foundation
 
 Checkbox tasks ordered for the first two to three PRs after the
 scaffold.
 
-## PR 1 — Tenant schema and example tenant
+## PR 1: Tenant schema and example tenant
 
 - [ ] Write `schemas/tenant.schema.json` per R-BM-001
 - [ ] Write `schemas/brief.schema.json` per R-BM-004
@@ -16,7 +16,7 @@ scaffold.
 - [ ] Add `scripts/validate_schemas.py` skeleton
 - [ ] Add `decisions/DEC-BM-001-v0-persona-choice.md`
 
-## PR 2 — Voice gate plus review-queue layout
+## PR 2: Voice gate plus review-queue layout
 
 - [ ] Add `scripts/voice_lint.py` with the shared BANNED_FAIL banlist
 - [ ] Create `tenants/procurement-analyst/voice_overrides.yaml`
@@ -30,7 +30,7 @@ scaffold.
       voice_lint
 - [ ] Wire CLI entry: `python -m brief_matrix validate`
 
-## PR 3 — Synthesizer skeleton and DEC ledger
+## PR 3: Synthesizer skeleton and DEC ledger
 
 - [ ] Implement `src/brief_matrix/synthesizer.py` stub that emits a
       placeholder draft from fixture candidate items

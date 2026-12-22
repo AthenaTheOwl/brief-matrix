@@ -2,7 +2,7 @@
 
 The literal first PR after this scaffold. The goal is the tenant
 schema, the example tenant directory, and the decision record naming
-the v0 persona — no runtime yet.
+the v0 persona, no runtime yet.
 
 ## Files this PR adds
 

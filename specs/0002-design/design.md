@@ -1,4 +1,4 @@
-# Design — 0002 Design
+# Design: 0002 Design
 
 How the v0.1 runtime is laid out, and why the calibration ledger is
 the spine of the control plane.
@@ -88,7 +88,7 @@ The `ledger` subcommand prints one row per line.
 
 Voice is binary because the brand promise is a discipline
 guarantee. Citations and sections are continuous because the brief
-shape is partially-fillable — a draft with three of five sections
+shape is partially-fillable, a draft with three of five sections
 filled is a real intermediate state worth tracking in the ledger.
 
 A single composite score would hide which axis regressed between

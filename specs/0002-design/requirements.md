@@ -1,4 +1,4 @@
-# Requirements — 0002 Design
+# Requirements: 0002 Design
 
 Numbered requirements for the v0.1 runtime + calibration ledger. The
 0001 spec named what the foundation must contain; 0002 names what the

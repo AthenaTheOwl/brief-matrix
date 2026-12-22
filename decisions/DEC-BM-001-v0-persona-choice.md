@@ -1,4 +1,4 @@
-# DEC-BM-001 — v0 persona choice
+# DEC-BM-001: v0 persona choice
 
 - **Status:** accepted
 - **Decided:** 2026-06-22
@@ -26,8 +26,8 @@ Three reasons, in order of weight:
    background, so the calibration loop tightens fastest. A bad
    citation or a hand-wavy "what-this-means" paragraph is
    immediately recognizable.
-2. The brief shape — tariff dockets, port operations, supplier
-   structure — is recognizably a control-plane artifact. It is
+2. The brief shape: tariff dockets, port operations, supplier
+   structure, is recognizably a control-plane artifact. It is
    not lifestyle content and not generic AI news; it forces the
    format to carry analytical weight.
 3. Procurement is one of the categories where the existing
