@@ -17,8 +17,8 @@ off.
 
 [ai-field-brief](https://github.com/AthenaTheOwl/ai-field-brief) is the live
 single-tenant version of that loop. brief-matrix is the shape it takes when the loop
-has to run for N tenants out of one repo. The four control planes — spec ledger,
-voice banlist, citation check, review-queue promotion — become per-tenant
+has to run for N tenants out of one repo. The four control planes (spec ledger,
+voice banlist, citation check, review-queue promotion) become per-tenant
 configuration; the generation runtime is shared. Removing a shared banned term from
 a tenant's override file is rejected, so a publisher can add discipline but not opt
 out of it.
@@ -93,7 +93,7 @@ file `streamlit_app.py`.
 
 ## How it connects
 
-- [ai-field-brief](https://github.com/AthenaTheOwl/ai-field-brief) — the live
+- [ai-field-brief](https://github.com/AthenaTheOwl/ai-field-brief): the live
   single-tenant reference. It ships the discipline; brief-matrix turns it into a
   multi-tenant primitive so the discipline doesn't get reinvented per publisher.
 

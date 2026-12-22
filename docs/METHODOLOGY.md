@@ -11,11 +11,11 @@ A single composite score hides which dimension regressed between
 weeks. The three axes are intentionally independent so each row in
 the ledger can be diffed on its own.
 
-1. **Voice score** — discipline. Did the draft stay inside the
+1. **Voice score**: discipline. Did the draft stay inside the
    shared voice constraint?
-2. **Citation score** — sourcing. Does each declared section carry
+2. **Citation score**: sourcing. Does each declared section carry
    a verifiable inline link?
-3. **Section score** — shape. Did the draft fill the section
+3. **Section score**: shape. Did the draft fill the section
    structure declared by the tenant's spec ledger?
 
 Voice is binary. Citations and sections are continuous.
@@ -79,7 +79,7 @@ Missing sections lower the score. The synthesizer is required to
 fill the declared shape; inventing new sections is a separate
 concern recorded in DEC-BM-002.
 
-## Worked example — 2026-W34 procurement brief
+## Worked example: 2026-W34 procurement brief
 
 The fixture brief at
 `review-queue/procurement-analyst/2026-W34.md` carries:
@@ -106,7 +106,7 @@ whether the methodology is operational.
 ## What a row is FOR
 
 A row is the seed of a diff. The interesting question is never
-"what is the score this week?" — it is "which axis moved relative
+"what is the score this week?"; it is "which axis moved relative
 to last week, and why?" The ledger is append-only so that the
 answer is auditable.
 

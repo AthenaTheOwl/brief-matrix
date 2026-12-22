@@ -1,4 +1,4 @@
-# DEC-BM-003 — A section needs rendered content to count
+# DEC-BM-003: A section needs rendered content to count
 
 - **Status:** accepted
 - **Decided:** 2026-10-18

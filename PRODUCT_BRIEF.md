@@ -1,4 +1,4 @@
-# BriefMatrix — Product Brief
+# BriefMatrix: Product Brief
 
 A multi-tenant control plane that scores, calibrates, and audits the
 weekly briefs produced by other repos. BriefMatrix is not a brief
@@ -12,7 +12,7 @@ that ships persona-conditioned briefs (the live reference is
 `ai-field-brief`). Each run:
 
 1. Loads a tenant's spec ledger, source registry, and voice overrides.
-2. Scores a candidate draft on three independent axes — voice
+2. Scores a candidate draft on three independent axes: voice
    discipline, citation coverage, section conformance.
 3. Appends one row to the calibration ledger so the next run has
    something to diff against.
@@ -30,7 +30,7 @@ rows tells the discipline story.
   under a brand-voice constraint and need to prove the constraint
   held.
 
-The user is the operator running calibration runs — typically the
+The user is the operator running calibration runs, typically the
 editor or platform lead, not the brief author. The author writes the
 draft; BriefMatrix asks "does this draft pass the contract?"
 
@@ -44,7 +44,7 @@ Three axes, each independently diffable across runs:
 | Citation score | Does each declared section carry an inline link? | [0, 1] |
 | Section score | Did the draft fill the declared section structure? | [0, 1] |
 
-Voice is binary on purpose — partial credit defeats the discipline
+Voice is binary on purpose: partial credit defeats the discipline
 contract. The other two are fractional because briefs can land in
 intermediate shapes worth tracking.
 
@@ -57,7 +57,7 @@ does not draft. It only scores. The separation matters:
   prompts, restructure their fetcher graph. BriefMatrix does not
   care; it scores the output.
 - **BriefMatrix owns the discipline.** The voice banlist, the
-  schema for a row, the calibration methodology — these are
+  schema for a row, the calibration methodology: these are
   versioned here and inherited by every tenant.
 - **The ledger is the contract surface.** A regression in any axis
   shows up as a row that does not match its predecessor. That row
@@ -91,5 +91,5 @@ does not draft. It only scores. The separation matters:
 A new tenant onboards by writing a `config.yaml`, a `sources.yaml`,
 a section structure, and (optionally) voice overrides. The first
 `calibrate` run produces a row. Every subsequent week's row is a
-diff against the prior — and the diff is the only thing an editor
+diff against the prior, and the diff is the only thing an editor
 has to read to know whether discipline held.

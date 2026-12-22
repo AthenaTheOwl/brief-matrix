@@ -22,8 +22,8 @@ file is the contract between the runtime and whoever picks it up next.
   banlist (`BANNED_FAIL`) plus per-tenant additive overrides.
   Removing a shared term from an override file is rejected.
 - The calibration scorer (`brief_matrix/score.py`) scores any
-  brief or draft on three axes — voice discipline, citation
-  coverage, and section conformance — and the CLI writes a row to
+  brief or draft on three axes (voice discipline, citation
+  coverage, and section conformance), and the CLI writes a row to
   `data/ledger/`.
 - The first calibration row,
   `data/ledger/2026-W25-procurement-analyst-calibration-run.jsonl`,
@@ -57,8 +57,8 @@ file is the contract between the runtime and whoever picks it up next.
 - Two tenants ship. Multi-tenant load and per-tenant secret scoping
   are still out of v0.1 scope, but loader isolation and additive voice
   overrides are covered by tests.
-- Citation-faithfulness is checked structurally — every cited claim
-  has a `source_url` and an `inline_claim` — but the URL is not
+- Citation-faithfulness is checked structurally: every cited claim
+  has a `source_url` and an `inline_claim`, but the URL is not
   fetched. The semantic check (does the source actually support
   the claim?) is named in DEC-BM-002 and deferred.
 - The calibration ledger is a directory of JSONL files at

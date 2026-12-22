@@ -1,4 +1,4 @@
-# AGENTS.md — brief-matrix
+# AGENTS.md: brief-matrix
 
 Operating contract for AI agents working in this repo. Conventions
 match the AthenaTheOwl portfolio so an agent already trained on
@@ -43,8 +43,8 @@ Planned local gates before pushing:
 - `pytest`
 - `voice_lint.py` on `briefs/**/*.md` and `review-queue/**/*.md`
 - `spec_check.py` against `specs/` and `tenants/*/specs/`
-- `validate_tenants.py` — every tenant config is well-typed
-- `citation_faithfulness.py` — every cited claim resolves
+- `validate_tenants.py`: every tenant config is well-typed
+- `citation_faithfulness.py`: every cited claim resolves
 
 ## Out of scope
 
